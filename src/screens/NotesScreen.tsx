@@ -114,7 +114,12 @@ export function NotesScreen() {
 
   return (
     <View style={styles.container}>
-      <Text style={styles.title}>Конспекты</Text>
+      <View style={styles.titleRow}>
+        <Text style={styles.title}>Конспекты</Text>
+        <Pressable onPress={() => navigation.navigate('NewTextNote')} hitSlop={8}>
+          <Text style={styles.textEntryLink}>+ текстом</Text>
+        </Pressable>
+      </View>
 
       {dueCount > 0 && (
         <Pressable
@@ -176,7 +181,15 @@ export function NotesScreen() {
 
 const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: colors.bg, padding: spacing.m },
-  title: { ...type.title, marginTop: spacing.l, marginBottom: spacing.m },
+  titleRow: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    marginTop: spacing.l,
+    marginBottom: spacing.m,
+  },
+  title: { ...type.title },
+  textEntryLink: { ...type.secondary, color: colors.accent },
   reviewBanner: {
     flexDirection: 'row',
     justifyContent: 'space-between',

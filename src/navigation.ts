@@ -2,6 +2,7 @@ export type NotesStackParams = {
   NotesList: undefined;
   NoteDetail: { noteId: string };
   Review: undefined;
+  NewTextNote: undefined;
 };
 
 export type RootTabParams = {

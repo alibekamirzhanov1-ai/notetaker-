@@ -8,6 +8,7 @@ import { colors } from './src/theme';
 import { NotesScreen } from './src/screens/NotesScreen';
 import { NoteDetailScreen } from './src/screens/NoteDetailScreen';
 import { ReviewScreen } from './src/screens/ReviewScreen';
+import { NewTextNoteScreen } from './src/screens/NewTextNoteScreen';
 import { StartScreen } from './src/screens/StartScreen';
 import { SettingsScreen } from './src/screens/SettingsScreen';
 import type { NotesStackParams, RootTabParams } from './src/navigation';
@@ -41,6 +42,11 @@ function NotesStack() {
       <Stack.Screen name="NotesList" component={NotesScreen} options={{ headerShown: false }} />
       <Stack.Screen name="NoteDetail" component={NoteDetailScreen} options={{ title: 'Конспект' }} />
       <Stack.Screen name="Review" component={ReviewScreen} options={{ title: 'Повторение' }} />
+      <Stack.Screen
+        name="NewTextNote"
+        component={NewTextNoteScreen}
+        options={{ title: 'Текстом' }}
+      />
     </Stack.Navigator>
   );
 }

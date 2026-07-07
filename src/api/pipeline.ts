@@ -7,18 +7,21 @@ import { saveNote, addCards, makeId } from '../storage';
 import { newCard } from '../fsrs';
 
 export async function processNote(note: Note, settings: Settings): Promise<Note> {
-  if (!settings.openaiKey || !settings.anthropicKey) {
-    throw new Error('Укажите API-ключи OpenAI и Anthropic в настройках.');
+  if (!settings.anthropicKey) {
+    throw new Error('Укажите API-ключ Anthropic в настройках.');
   }
-  if (!note.audioUri) {
-    throw new Error('У заметки нет аудиофайла.');
+  if (!note.transcript && !note.audioUri) {
+    throw new Error('У заметки нет ни текста, ни аудиофайла.');
+  }
+  if (!note.transcript && !settings.openaiKey) {
+    throw new Error('Укажите API-ключ OpenAI в настройках — он нужен для транскрипции аудио.');
   }
 
   let current: Note = { ...note, status: 'processing', error: undefined };
   await saveNote(current);
 
   try {
-    const transcript = note.transcript ?? (await transcribeAudio(settings.openaiKey, note.audioUri));
+    const transcript = note.transcript ?? (await transcribeAudio(settings.openaiKey, note.audioUri!));
     // Сохраняем транскрипт сразу — если структуризация упадёт, повтор не будет платить за Whisper заново.
     current = { ...current, transcript };
     await saveNote(current);
