@@ -9,11 +9,13 @@
     "backgroundColor": "#1C1C1E",
     "ios": {
       "supportsTablet": true,
+      "bundleIdentifier": "com.alibek.focusnotes",
       "infoPlist": {
         "NSMicrophoneUsageDescription": "Микрофон нужен для записи лекций и заметок."
       }
     },
     "android": {
+      "package": "com.alibek.focusnotes",
       "adaptiveIcon": {
         "backgroundColor": "#1C1C1E",
         "foregroundImage": "./assets/android-icon-foreground.png",
